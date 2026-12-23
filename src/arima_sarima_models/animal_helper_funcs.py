@@ -28,13 +28,16 @@ def transform_hr_data(df: pd.DataFrame) -> pd.DataFrame:
 
 def error_checks(df: pd.DataFrame) -> pd.DataFrame:
     """Checks dataframe index for these errors"""
+    if not isinstance(df.index, (pd.DatetimeIndex)):
+        raise TypeError("Index Not Timestamp")
+
     if df.index.hasnans:
         raise ValueError("Time Index has NaT")
+
     if df.index.duplicated().any():
         raise ValueError("Time Index has Duplicates")
-    if not isinstance(df.index, (pd.DatetimeIndex)):
-        raise ValueError("Index Not Timestamp")
-    return
+
+    return df
 
 
 def create_features(df: pd.DataFrame) -> pd.DataFrame:
